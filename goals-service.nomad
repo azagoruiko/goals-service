@@ -2,6 +2,14 @@ job "goals-job" {
   datacenters = ["dc1"]
   type        = "service"
 
+  # HI-165: any NUC: not the public gateway node, not the storage node (dell1, its memory is
+  # reserved for the stores and night jobs), not dragon (it sleeps).
+  constraint {
+    attribute = "${node.class}"
+    operator  = "regexp"
+    value     = "^(edge|)$"
+  }
+
   group "goals-group" {
     count = 1
 
@@ -44,7 +52,7 @@ EOH
       }
 
       config {
-        image = "docker-registry.service.consul:5001/goals-service:0.0.18"
+        image = "registry.int.zaico.co/goals-service:0.0.18"
         
         ports = ["web"]
       }

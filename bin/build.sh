@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 VER=$1
-REPO="docker-registry.service.consul:5001"
+REPO="registry.int.zaico.co"
 
 export BOT_TOKEN=111
 export POSTGRES_URL=111
